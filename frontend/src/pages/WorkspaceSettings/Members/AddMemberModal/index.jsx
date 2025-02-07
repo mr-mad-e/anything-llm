@@ -8,8 +8,10 @@ import {
   ModalFooter,
   ModalPrimaryButton,
 } from "@/components/lib/Modal";
+import { useNavigate } from "react-router-dom";
 
 export default function AddMemberModal({ closeModal, workspace, users }) {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedUsers, setSelectedUsers] = useState(workspace?.userIds || []);
 
@@ -22,7 +24,7 @@ export default function AddMemberModal({ closeModal, workspace, users }) {
     if (success) {
       showToast("Users updated successfully.", "success");
       setTimeout(() => {
-        window.location.reload();
+        navigate(0);
       }, 1000);
     }
     showToast(error, "error");

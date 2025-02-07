@@ -29,7 +29,7 @@ export default function DeleteWorkspace({ workspace, visible = true }) {
       return;
     }
 
-    workspace.slug === slug ? navigate(paths.home()) : window.location.reload();
+    workspace.slug === slug ? navigate(paths.home()) : navigate(0);
   };
 
   if (!visible) return null;
