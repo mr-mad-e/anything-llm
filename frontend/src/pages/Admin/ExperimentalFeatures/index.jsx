@@ -13,6 +13,7 @@ import Modal, {
 } from "@/components/lib/Modal";
 import paths from "@/utils/paths";
 import showToast from "@/utils/toast";
+import { Link } from "react-router-dom";
 
 export default function ExperimentalFeatures() {
   const [featureFlags, setFeatureFlags] = useState({});

@@ -15,6 +15,7 @@ import {
   USERNAME_MAX_LENGTH,
   USERNAME_PATTERN,
 } from "@/utils/username";
+import { useNavigate } from "react-router-dom";
 
 export default function GeneralSecurity() {
   const { t } = useTranslation();
@@ -38,6 +39,7 @@ export default function GeneralSecurity() {
 }
 
 function MultiUserMode() {
+  const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
   const [useMultiUserMode, setUseMultiUserMode] = useState(false);
@@ -64,7 +66,7 @@ function MultiUserMode() {
           window.localStorage.removeItem(AUTH_USER);
           window.localStorage.removeItem(AUTH_TOKEN);
           window.localStorage.removeItem(AUTH_TIMESTAMP);
-          window.location = paths.settings.users();
+          navigate(paths.settings.users());
         }, 2_000);
         return;
       }

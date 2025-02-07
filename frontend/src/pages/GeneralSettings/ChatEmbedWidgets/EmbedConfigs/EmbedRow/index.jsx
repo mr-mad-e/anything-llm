@@ -10,6 +10,7 @@ import EditEmbedModal from "./EditEmbedModal";
 import CodeSnippetModal from "./CodeSnippetModal";
 import moment from "moment";
 import { safeJsonParse } from "@/utils/request";
+import { Link } from "react-router-dom";
 
 export default function EmbedRow({ embed }) {
   const rowRef = useRef(null);
@@ -71,14 +72,14 @@ export default function EmbedRow({ embed }) {
           scope="row"
           className="px-6 whitespace-nowrap flex item-center gap-x-1"
         >
-          <a
-            href={paths.workspace.chat(embed.workspace.slug)}
+          <Link
+            to={paths.workspace.chat(embed.workspace.slug)}
             target="_blank"
             rel="noreferrer"
             className="text-white flex items-center hover:underline"
           >
             {embed.workspace.name}
-          </a>
+          </Link>
         </th>
         <th scope="row" className="px-6 whitespace-nowrap">
           {nFormatter(embed._count.embed_chats)}
